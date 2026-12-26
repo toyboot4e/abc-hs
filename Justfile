@@ -1,7 +1,7 @@
 # Just a task runner
 # <https://github.com/casey/just>
 
-bundle := "bundler-hs --lib ~/dev/hs/toy-lib/src --tree-shake-lib --minify --no-format --embed-position before:solve"
+bundle := "bundler-hs --lib " + quote(justfile_directory() / "../toy-lib/src") + " --tree-shake-lib --minify --no-format --embed-position before"
 
 # shows this help message
 help:
