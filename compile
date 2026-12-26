@@ -1,6 +1,6 @@
 #!/usr/bin/env -S bash +x
 
-# script run by `oj-verify`.
+# script run by `tj verify`.
 
 # $1 = contest/problem/Main.hs (example: abc350/f)
 contest="$(dirname "$(dirname "$1")")"

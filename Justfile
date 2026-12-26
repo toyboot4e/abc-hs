@@ -5,11 +5,11 @@
 help:
     @just -l
 
-# runs oj test
+# runs tj test
 [no-cd]
 test problem:
     @cabal build "{{problem}}-exe" # --ghc-options -DDEBUG
-    @oj t -N --directory "{{problem}}/test-cases" -c "cabal run {{problem}}-exe"
+    @tj test -N --directory "{{problem}}/test-cases" -c "cabal run {{problem}}-exe"
 
 [private]
 alias t := test
@@ -34,7 +34,7 @@ alias b := build
 [no-cd]
 submit problem:
     @toy-lib -e "{{problem}}/Main.hs" > "{{problem}}/.submit.hs"
-    @cd "{{problem}}" && acc submit -s -- -y
+    @cd "{{problem}}" && tj submit
 
 [private]
 alias s := submit

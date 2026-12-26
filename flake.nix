@@ -10,29 +10,16 @@
       url = "github:toyboot4e/atcoder-tui";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tj.url = "github:toyboot4e/tj";
   };
 
   outputs =
-    { nixpkgs, nixpkgs-for-ghc, flake-utils, atcoder-tui, ... }:
+    { nixpkgs, nixpkgs-for-ghc, flake-utils, atcoder-tui, tj, ... }:
     flake-utils.lib.eachDefaultSystem (
       system:
       let
         pkgs = import nixpkgs { inherit system; };
         ghc-pkgs = import nixpkgs-for-ghc { inherit system; };
-        # https://github.com/lmdexpr/contest/blob/d7d7e84034cf1ce6e54a59ffb0435e5edafa873e/flake.nix#L83C1-L95C11
-        atcoder-cli = pkgs.buildNpmPackage {
-          pname = "atcoder-cli";
-          version = "2.2.0";
-          src = pkgs.fetchFromGitHub {
-            owner = "Tatamo";
-            repo = "atcoder-cli";
-            tag = "v2.2.0";
-            hash = "sha256-7pbCTgWt+khKVyMV03HanvuOX2uAC0PL9OLmqly7IWE=";
-          };
-          npmDepsHash = "sha256-ufG7Fq5D2SOzUp8KYRYUB5tYJYoADuhK+2zDfG0a3ks";
-          npmFlags = [ "--ignore-scripts" ];
-          NODE_OPTIONS = "--openssl-legacy-provider";
-        };
       in
       {
         devShells.default =
@@ -46,12 +33,10 @@
             ];
 
             packages = [
-              atcoder-cli
               atcoder-tui.packages.${system}.default
               bun
-              online-judge-tools
-              online-judge-verify-helper
               just
+              tj.packages.${system}.default
 
               # TODO: needed?
               python312Packages.selenium
@@ -74,9 +59,6 @@
               haskellPackages.implicit-hie
             ];
           };
-        shellHook = ''
-          acc config oj-path $(which oj)
-        '';
       }
     );
 }

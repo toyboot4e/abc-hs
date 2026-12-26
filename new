@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
 set -euE
 
-acc='acc' # 'npx acc'
-
 # NOTE: Package name can include up to one `-`, so delete `_` all
 contest="$1"
 package="$(printf '%s' "$contest" | sed 's/_//g')"
 
 # Create contest directory
-$acc new "$1" --template ${2:-haskell} --choice all
+tj new "$contest" --template "${2:-haskell}" --choice all
 
 # cabal
 cat _acc/_acc.cabal | sed "s;_acc;$package;g" > "$contest/$package.cabal"

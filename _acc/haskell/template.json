@@ -3,6 +3,7 @@
         "program": [
             "Main.hs"
         ],
-        "submit": ".submit.hs"
+        "submit": ".submit.hs",
+        "testdir": "test-cases"
     }
 }

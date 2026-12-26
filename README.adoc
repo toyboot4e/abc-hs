@@ -1,8 +1,8 @@
 = Atcoder beginner contest in Haskell
-:acc: https://github.com/Tatamo/atcoder-cli[acc]
+:tj: https://github.com/toyboot4e/tj[tj]
 :toy-lib: https://github.com/toyboot4e/toy-lib[toy-lib]
 
-Based on {acc}. My library can be found on {toy-lib}.
+Based on {tj}. My library can be found on {toy-lib}.
 
 == Setting up
 
@@ -73,19 +73,21 @@ Get into the problem directory first:
 $ cd abc100
 ----
 
-Run the `test` script in the root of the repository:
+Run the `test` recipe of the `Justfile`:
 
 [source,sh]
 ----
-$ ../test a
+$ just test a
 ----
 
 === Submission
 
 [source,sh]
 ----
-$ ../submit a
+$ just submit a
 ----
+
+This copies the bundled code to the clipboard and opens the submission page to paste it.
 
 === I want to use GHC 9.4.5, but only in this repository
 

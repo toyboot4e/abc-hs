@@ -1,21 +1,14 @@
-# https://online-judge-tools.github.io/verification-helper/document.ja.html
+# https://github.com/toyboot4e/tj
 #
 # - `{basedir}`
-#   Expands to the root directroy.
+#   Expands to the root directory.
 #
-# - '{path}'
-#   Expands to the source file path relative to the root directroy, like `graph/shortest_paths.hs`.
+# - `{path}`
+#   Expands to the source file path relative to the root directory, like `abc350/f/Main.hs`.
+#
+# `tj verify` only finds `*.test.*` by itself, so give it the files:
+# $ tj verify abc350/f/Main.hs
 
-[languages.haskell]
-# call from a problem directroy
+[languages.hs]
 compile = "./compile {path}"
 execute = "./execute {path}"
-
-verification_file_suffix = ".hs"
-
-# Install `online-judge-verify-helper` with `venv. This works on NixOS, too!:
-# $ python -m venv .venv
-# (.venv) $ source .venv/bin/activate.fish # activate
-# (.venv) $ pip3 install online-judge-verify-helper
-# (.venv) $ deactivate
-

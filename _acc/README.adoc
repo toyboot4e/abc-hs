@@ -1,6 +1,5 @@
-= {acc} configuration files
-:acc: https://github.com/Tatamo/atcoder-cli[atcoder-cli]
-:oj: https://github.com/online-judge-tools/oj[online-judge-tools]
+= {tj} configuration files
+:tj: https://github.com/toyboot4e/tj[tj]
 :ghcs-nix: https://gitlab.haskell.org/bgamari/ghcs-nix[ghcs-nix]
 :direnv: https://direnv.net/[direnv]
 :ghcup: https://www.haskell.org/ghcup/[GHCup]
@@ -12,49 +11,40 @@
 
 Just run `direnv allow`.
 
-=== Via `npm`
-
-Install `atcoder-cli` and `online-judge-tools` with `npm`. Note that `acc` must be run with `npx acc`, while this repository uses `acc`.
+=== Via Cargo
 
 [source,sh]
 ----
-$ # I use local install (for NixOS):
-$ npm install atcoder-cli
-$ python3 -m pip install online-judge-tools
+$ cargo install --locked --git https://github.com/toyboot4e/tj
 ----
 
-== Setting up `atcoder-cli`
+== Setting up `tj`
 
-The configuration file is located at `acc config-dir`.
+The configuration directory is located at `tj config-dir`.
 
 === Template
 
-[source,sh]
-----
-$ ln -s "$(realpath haskell)" "$(acc config-dir )"
-$ acc templates
-search template directories in /Users/mp/Library/Preferences/atcoder-cli-nodejs
-NAME     SUBMIT-PROGRAM
-haskell  .submit.hs
-
-$ # Use `haskell` template as default
-$ acc config default-template haskell
-----
-
-=== Other settings
+Run this in `_acc/`:
 
 [source,sh]
 ----
-$ # Download all problems by default
-$ acc config default-task-choice all
+$ mkdir -p "$(tj config-dir)/templates"
+$ ln -s "$(realpath haskell)" "$(tj config-dir)/templates/haskell"
+$ tj templates
+haskell
+----
 
-$ # Test directories are named as `test-cases`
-$ acc config default-test-dirname-format test-cases
+`../new` passes the template and the task choice by itself. To use them with bare `tj new` and `tj add`, too, write them to `config.toml` in the configuration directory:
+
+[source,toml]
+----
+template = "haskell"
+task_choice = "all"
 ----
 
 == Login to AtCoder
 
-`oj` and `atcoder-cli` needs to login to AtCoder. Use https://github.com/key-moon/aclogin[aclogin].
+Run `tj login` and paste the session cookie. It's required for running contests.
 
 == Language server support
 
@@ -93,13 +83,6 @@ Your have to have GHC 9.4.5 and HLS 2.2.0 in your `PATH`.
           ];
 
           packages = [
-            # atcoder-cli is from npm
-
-            # NOTE: update `oj-path` everytime you update `online-judge-tools`
-            online-judge-tools
-            python311Packages.selenium
-            nodejs
-
             hlint
             haskell.compiler.ghc945
             (haskell-language-server.override { supportedGhcVersions = [ "945" ]; })
