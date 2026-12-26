@@ -17,15 +17,5 @@ cd "$contest"
 # Emacs
 : > ".projectile"
 
-# patch source files to embed `verifycation-helper` contest IDs:
-for f in $(command ls */*.hs) ; do
-  # Example: <<url>> -> https://atcoder.jp/contests/abc294/tasks/abc294_b
-  problem="$(dirname "$(printf '%s' "$f")")"
-  echo "patching $contest, $problem .." 2>&1
-  # cat "$f" | sed "s@<<url>>@https://atcoder.jp/contests/$contest/tasks/${contest}_$problem@g" | tee "$f" > /dev/null
-  res="$(cat "$f" | sed "s@<<url>>@https://atcoder.jp/contests/$contest/tasks/${contest}_$problem@g")"
-  printf '%s' "$res" > "$f"
-done
-
 gen-hie > hie.yaml
 

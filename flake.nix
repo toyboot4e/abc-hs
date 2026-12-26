@@ -38,13 +38,6 @@
               just
               tj.packages.${system}.default
 
-              # TODO: needed?
-              python312Packages.selenium
-              python312Packages.pyaml
-              python312Packages.importlab
-              # python312Packagesz.sxsdiff # for oj side-by-side diff
-              # nodejs
-
               hlint
               ghc-pkgs.haskell.compiler.ghc984
               (ghc-pkgs.haskell-language-server.override { supportedGhcVersions = [ "984" ]; })

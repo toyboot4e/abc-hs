@@ -4,6 +4,7 @@
             "Main.hs"
         ],
         "submit": ".submit.hs",
-        "testdir": "test-cases"
+        "testdir": "test-cases",
+        "cmd": "url=\"$(tj url \"$CONTEST_ID\" \"$TASK_ID\")\" && sed -i.bak \"s@<<url>>@$url@\" Main.hs && rm Main.hs.bak"
     }
 }
