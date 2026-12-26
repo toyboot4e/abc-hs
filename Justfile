@@ -1,7 +1,7 @@
 # Just a task runner
 # <https://github.com/casey/just>
 
-bundle := "bundler-hs --lib " + quote(justfile_directory() / "../toy-lib/src") + " --tree-shake-lib --minify --no-format --embed-position before"
+bundle := "bundler-hs --ghc-version 9.8.4 --lib " + quote(justfile_directory() / "../toy-lib/src") + " --tree-shake-lib --minify --no-format --embed-position before"
 clip := if os() == "macos" { "pbcopy" } else { "xclip -sel clip" }
 
 # shows this help message
