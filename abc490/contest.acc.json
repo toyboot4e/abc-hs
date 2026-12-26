@@ -1,0 +1,86 @@
+{
+  "contest": {
+    "id": "abc490",
+    "title": "AtCoder Goods Programming Contest (AtCoder Beginner Contest 490)",
+    "url": "https://atcoder.jp/contests/abc490"
+  },
+  "tasks": [
+    {
+      "id": "abc490_a",
+      "label": "A",
+      "title": "Checkout for Merchandise",
+      "url": "https://atcoder.jp/contests/abc490/tasks/abc490_a",
+      "directory": {
+        "path": "a",
+        "submit": ".submit.hs",
+        "testdir": "test-cases"
+      }
+    },
+    {
+      "id": "abc490_b",
+      "label": "B",
+      "title": "Ring of Can Badges",
+      "url": "https://atcoder.jp/contests/abc490/tasks/abc490_b",
+      "directory": {
+        "path": "b",
+        "submit": ".submit.hs",
+        "testdir": "test-cases"
+      }
+    },
+    {
+      "id": "abc490_c",
+      "label": "C",
+      "title": "Belt's Can Badge",
+      "url": "https://atcoder.jp/contests/abc490/tasks/abc490_c",
+      "directory": {
+        "path": "c",
+        "submit": ".submit.hs",
+        "testdir": "test-cases"
+      }
+    },
+    {
+      "id": "abc490_d",
+      "label": "D",
+      "title": "Colored Passage Seals",
+      "url": "https://atcoder.jp/contests/abc490/tasks/abc490_d",
+      "directory": {
+        "path": "d",
+        "submit": ".submit.hs",
+        "testdir": "test-cases"
+      }
+    },
+    {
+      "id": "abc490_e",
+      "label": "E",
+      "title": "Buying in Bulk, Little by Little",
+      "url": "https://atcoder.jp/contests/abc490/tasks/abc490_e",
+      "directory": {
+        "path": "e",
+        "submit": ".submit.hs",
+        "testdir": "test-cases"
+      }
+    },
+    {
+      "id": "abc490_f",
+      "label": "F",
+      "title": "Circular Lights",
+      "url": "https://atcoder.jp/contests/abc490/tasks/abc490_f",
+      "directory": {
+        "path": "f",
+        "submit": ".submit.hs",
+        "testdir": "test-cases"
+      }
+    },
+    {
+      "id": "abc490_g",
+      "label": "G",
+      "title": "Line of 8 Colors",
+      "url": "https://atcoder.jp/contests/abc490/tasks/abc490_g",
+      "directory": {
+        "path": "g",
+        "submit": ".submit.hs",
+        "testdir": "test-cases"
+      }
+    }
+  ]
+}
