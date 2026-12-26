@@ -8,13 +8,14 @@ clip := if os() == "macos" { "pbcopy" } else { "xclip -sel clip" }
 help:
     @just -l
 
-# runs tj test
+# runs tj test, passing extra arguments to it
 [no-cd]
 [no-exit-message]
-test problem:
+[positional-arguments]
+test problem *args:
     @echo "Building {{problem}}..." >&2
     @cabal build -v0 "{{problem}}-exe" # --ghc-options -DDEBUG
-    @tj test -N --directory "{{problem}}/test-cases" -c "$(jq -er --arg exe "exe:{{problem}}-exe" '.["install-plan"][] | select(.["component-name"] == $exe) | .["bin-file"]' dist-newstyle/cache/plan.json)"
+    @shift; tj test -N --directory "{{problem}}/test-cases" -c "$(jq -er --arg exe "exe:{{problem}}-exe" '.["install-plan"][] | select(.["component-name"] == $exe) | .["bin-file"]' dist-newstyle/cache/plan.json)" "$@"
 
 [private]
 alias t := test
@@ -49,14 +50,16 @@ alias s := submit
 # tests and submits the code, bundling during the test
 [no-cd]
 [no-exit-message]
-test-and-submit problem:
+[positional-arguments]
+test-and-submit problem *args:
     #!/usr/bin/env bash
     set -euo pipefail
+    shift
     errors="$(mktemp)"
     trap 'rm -f "$errors"' EXIT
     {{bundle}} "{{problem}}/Main.hs" > "{{problem}}/.submit.hs" 2> "$errors" &
     bundling=$!
-    {{quote(just_executable())}} --justfile {{quote(justfile())}} test "{{problem}}"
+    {{quote(just_executable())}} --justfile {{quote(justfile())}} test "{{problem}}" "$@"
     status=0
     wait "$bundling" || status=$?
     cat "$errors" >&2
@@ -77,15 +80,17 @@ alias c := copy
 # test and copy the bundled file, bundling during the test
 [no-cd]
 [no-exit-message]
-test-and-copy problem:
+[positional-arguments]
+test-and-copy problem *args:
     #!/usr/bin/env bash
     set -euo pipefail
+    shift
     bundled="$(mktemp)"
     errors="$(mktemp)"
     trap 'rm -f "$bundled" "$errors"' EXIT
     {{bundle}} "{{problem}}/Main.hs" > "$bundled" 2> "$errors" &
     bundling=$!
-    {{quote(just_executable())}} --justfile {{quote(justfile())}} test "{{problem}}"
+    {{quote(just_executable())}} --justfile {{quote(justfile())}} test "{{problem}}" "$@"
     status=0
     wait "$bundling" || status=$?
     cat "$errors" >&2
