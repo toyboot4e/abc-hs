@@ -4,6 +4,7 @@
 **/.gitignore
 **/.projectile
 **/.submit.hs
+**/.direnv
 
 Main
 Main.dyn_hi
