@@ -1,6 +1,6 @@
 packages:
   ./abc471.cabal
-  ~/dev/hs/toy-lib/toy-lib.cabal
+  ../../toy-lib/toy-lib.cabal
 
 constraints:
   -- clock +llvm,
