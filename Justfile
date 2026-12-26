@@ -2,6 +2,7 @@
 # <https://github.com/casey/just>
 
 bundle := "bundler-hs --lib " + quote(justfile_directory() / "../toy-lib/src") + " --tree-shake-lib --minify --no-format --embed-position before"
+clip := if os() == "macos" { "pbcopy" } else { "xclip -sel clip" }
 
 # shows this help message
 help:
@@ -41,30 +42,40 @@ submit problem:
 [private]
 alias s := submit
 
-# submits and tests the code
+# tests and submits the code, bundling during the test
 [no-cd]
-test-and-submit problem: && (test problem) (submit problem)
+test-and-submit problem:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    {{bundle}} "{{problem}}/Main.hs" > "{{problem}}/.submit.hs" &
+    bundling=$!
+    {{quote(just_executable())}} --justfile {{quote(justfile())}} test "{{problem}}"
+    wait "$bundling"
+    cd "{{problem}}" && tj submit
 
 [private]
 alias ts := test-and-submit
 
-# test and copy the bundled file
+# copies the bundled file
 [no-cd]
 copy problem:
-    #!/usr/bin/env bash
-    if [ {{os()}} == "macos" ] ; then
-        {{bundle}} "{{problem}}/Main.hs" | pbcopy
-    else
-        # X Window System
-        {{bundle}} "{{problem}}/Main.hs" | xclip -sel clip
-    fi
+    @bundled="$({{bundle}} "{{problem}}/Main.hs")" && printf '%s\n' "$bundled" | {{clip}}
 
 [private]
 alias c := copy
 
-# copy the bundled file
+# test and copy the bundled file, bundling during the test
 [no-cd]
-test-and-copy problem: && (test problem) (copy problem)
+test-and-copy problem:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    bundled="$(mktemp)"
+    trap 'rm -f "$bundled"' EXIT
+    {{bundle}} "{{problem}}/Main.hs" > "$bundled" &
+    bundling=$!
+    {{quote(just_executable())}} --justfile {{quote(justfile())}} test "{{problem}}"
+    wait "$bundling"
+    {{clip}} < "$bundled"
 
 [private]
 alias tc := test-and-copy
