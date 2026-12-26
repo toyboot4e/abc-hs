@@ -35,6 +35,7 @@
             packages = [
               atcoder-tui.packages.${system}.default
               bun
+              jq
               just
               tj.packages.${system}.default
 

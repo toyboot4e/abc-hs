@@ -14,7 +14,7 @@ help:
 test problem:
     @echo "Building {{problem}}..." >&2
     @cabal build -v0 "{{problem}}-exe" # --ghc-options -DDEBUG
-    @tj test -N --directory "{{problem}}/test-cases" -c "$(cabal list-bin -v0 {{problem}}-exe)"
+    @tj test -N --directory "{{problem}}/test-cases" -c "$(jq -er --arg exe "exe:{{problem}}-exe" '.["install-plan"][] | select(.["component-name"] == $exe) | .["bin-file"]' dist-newstyle/cache/plan.json)"
 
 [private]
 alias t := test
