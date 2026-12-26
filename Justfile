@@ -10,9 +10,11 @@ help:
 
 # runs tj test
 [no-cd]
+[no-exit-message]
 test problem:
-    @cabal build "{{problem}}-exe" # --ghc-options -DDEBUG
-    @tj test -N --directory "{{problem}}/test-cases" -c "$(cabal list-bin {{problem}}-exe)"
+    @echo "Building {{problem}}..." >&2
+    @cabal build -v0 "{{problem}}-exe" # --ghc-options -DDEBUG
+    @tj test -N --directory "{{problem}}/test-cases" -c "$(cabal list-bin -v0 {{problem}}-exe)"
 
 [private]
 alias t := test
@@ -20,15 +22,17 @@ alias t := test
 # runs the executable
 [no-cd]
 run problem:
-    @cabal run "{{problem}}-exe" # --ghc-options -DDEBUG
+    @cabal run -v0 "{{problem}}-exe" # --ghc-options -DDEBUG
 
 [private]
 alias r := run
 
 # builds the executable
 [no-cd]
+[no-exit-message]
 build problem:
-    @cabal build "{{problem}}-exe" # --ghc-options -DDEBUG
+    @echo "Building {{problem}}..." >&2
+    @cabal build -v0 "{{problem}}-exe" # --ghc-options -DDEBUG
 
 [private]
 alias b := build
@@ -44,13 +48,19 @@ alias s := submit
 
 # tests and submits the code, bundling during the test
 [no-cd]
+[no-exit-message]
 test-and-submit problem:
     #!/usr/bin/env bash
     set -euo pipefail
-    {{bundle}} "{{problem}}/Main.hs" > "{{problem}}/.submit.hs" &
+    errors="$(mktemp)"
+    trap 'rm -f "$errors"' EXIT
+    {{bundle}} "{{problem}}/Main.hs" > "{{problem}}/.submit.hs" 2> "$errors" &
     bundling=$!
     {{quote(just_executable())}} --justfile {{quote(justfile())}} test "{{problem}}"
-    wait "$bundling"
+    status=0
+    wait "$bundling" || status=$?
+    cat "$errors" >&2
+    [ "$status" = 0 ] || exit "$status"
     cd "{{problem}}" && tj submit
 
 [private]
@@ -66,15 +76,20 @@ alias c := copy
 
 # test and copy the bundled file, bundling during the test
 [no-cd]
+[no-exit-message]
 test-and-copy problem:
     #!/usr/bin/env bash
     set -euo pipefail
     bundled="$(mktemp)"
-    trap 'rm -f "$bundled"' EXIT
-    {{bundle}} "{{problem}}/Main.hs" > "$bundled" &
+    errors="$(mktemp)"
+    trap 'rm -f "$bundled" "$errors"' EXIT
+    {{bundle}} "{{problem}}/Main.hs" > "$bundled" 2> "$errors" &
     bundling=$!
     {{quote(just_executable())}} --justfile {{quote(justfile())}} test "{{problem}}"
-    wait "$bundling"
+    status=0
+    wait "$bundling" || status=$?
+    cat "$errors" >&2
+    [ "$status" = 0 ] || exit "$status"
     {{clip}} < "$bundled"
 
 [private]
