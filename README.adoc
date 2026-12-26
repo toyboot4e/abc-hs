@@ -1,8 +1,9 @@
 = Atcoder beginner contest in Haskell
 :tj: https://github.com/toyboot4e/tj[tj]
 :toy-lib: https://github.com/toyboot4e/toy-lib[toy-lib]
+:bundler-hs: https://github.com/toyboot4e/bundler-hs[bundler-hs]
 
-Based on {tj}. My library can be found on {toy-lib}.
+Based on {tj}. My library can be found on {toy-lib}, and it is bundled into submissions with {bundler-hs}.
 
 == Setting up
 

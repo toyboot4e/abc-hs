@@ -116,11 +116,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1798282465,
-        "narHash": "sha256-8//4+CpzoxHXIuZzyZTPnk56YATjz5LCdDS923uFHzY=",
+        "lastModified": 1798292171,
+        "narHash": "sha256-6xJZ5gtSquf/vvTLXaa77NWUd3JQj6lpi32fv2qM8wo=",
         "owner": "toyboot4e",
         "repo": "tj",
-        "rev": "e55fc2af6e9140c00d6d5b22a18e3f1a55c2631e",
+        "rev": "f5110e069bb9ddf90f4b903de2e7fd1b7b954469",
         "type": "github"
       },
       "original": {

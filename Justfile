@@ -1,6 +1,8 @@
 # Just a task runner
 # <https://github.com/casey/just>
 
+bundle := "bundler-hs --lib ~/dev/hs/toy-lib/src --tree-shake-lib --minify --no-format --embed-position before:solve"
+
 # shows this help message
 help:
     @just -l
@@ -33,7 +35,7 @@ alias b := build
 # submits the code
 [no-cd]
 submit problem:
-    @toy-lib -e "{{problem}}/Main.hs" > "{{problem}}/.submit.hs"
+    @{{bundle}} "{{problem}}/Main.hs" > "{{problem}}/.submit.hs"
     @cd "{{problem}}" && tj submit
 
 [private]
@@ -51,10 +53,10 @@ alias ts := test-and-submit
 copy problem:
     #!/usr/bin/env bash
     if [ {{os()}} == "macos" ] ; then
-        toy-lib -e "{{problem}}/Main.hs" | pbcopy
+        {{bundle}} "{{problem}}/Main.hs" | pbcopy
     else
         # X Window System
-        toy-lib -e "{{problem}}/Main.hs" | xclip -sel clip
+        {{bundle}} "{{problem}}/Main.hs" | xclip -sel clip
     fi
 
 [private]
