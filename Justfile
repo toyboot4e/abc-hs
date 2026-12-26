@@ -11,7 +11,7 @@ help:
 [no-cd]
 test problem:
     @cabal build "{{problem}}-exe" # --ghc-options -DDEBUG
-    @tj test -N --directory "{{problem}}/test-cases" -c "cabal run {{problem}}-exe"
+    @tj test -N --directory "{{problem}}/test-cases" -c "$(cabal list-bin {{problem}}-exe)"
 
 [private]
 alias t := test
