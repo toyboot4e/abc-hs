@@ -1,5 +1,5 @@
 # Just a task runner
-# <https://github.com/casey/just>
+# https://github.com/casey/just
 
 bundle := "bundler-hs --ghc-version 9.8.4 --lib " + quote(justfile_directory() / "../toy-lib/src") + " --tree-shake-lib --minify --no-format --embed-position before"
 just := quote(just_executable()) + " --justfile " + quote(justfile())
