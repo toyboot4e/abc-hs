@@ -21,6 +21,21 @@
         "type": "github"
       }
     },
+    "crane": {
+      "locked": {
+        "lastModified": 1797626930,
+        "narHash": "sha256-nyuiKlVSUR0uSPxoChkjRiOyr9zib9OAqIDFeCLYntU=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "d34be037e76a38deabf3b0e5605781e667f806f0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -113,14 +128,15 @@
     },
     "tj": {
       "inputs": {
+        "crane": "crane",
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1798308218,
-        "narHash": "sha256-23Jp5lShSxTm61Xsraf/Obi/IrOZLwx//qX+WpkIjYo=",
+        "lastModified": 1798329527,
+        "narHash": "sha256-NN/6HqhFqmzxlQy08WowkxSeVsnyPXMMQIlRpWa0ohY=",
         "owner": "toyboot4e",
         "repo": "tj",
-        "rev": "cb29c40029838f948dd2e6fbd8b61a6d43e5ebd2",
+        "rev": "af9a728a3310fcc5d960799ffac0dc05615c80a2",
         "type": "github"
       },
       "original": {
